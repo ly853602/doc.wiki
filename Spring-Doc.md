@@ -27,3 +27,5 @@
     <!-- more bean definitions go here -->
 
 </beans>`
+* id:bean的个性标识，字符串型
+* class:bean的类型，使用全类名
