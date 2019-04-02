@@ -89,4 +89,81 @@ Initialization method
 
 Destruction method
 ```
+#Bean OverView
+## 给bean设置别名
+```
+<alias name="myApp-dataSource" alias="subsystemA-dataSource"/><alias name="myApp-dataSource" alias="subsystemB-dataSource"/>
+```
+## 给bean设置多个名称
+```
+<bean id ="user" name="user3,user4" class="com.entity.user">
+    <property name="name" value="${name}"></property>
+</bean>
+```
+## 构造器实例化
+1. 必须提供构造器，默认使用无参构造器
+```
+<bean id="exampleBean" class="examples.ExampleBean"/>
+
+<bean name="anotherExample" class="examples.ExampleBeanTwo"/>
+```
+2. 工厂方法实例化
+2.1. 静态工厂方法
+```
+<bean id="clientService"
+    class="examples.ClientService"
+    factory-method="createInstance"/>
+```
+2.2. 非静态工厂方法
+```
+<bean id="clientService"
+    factory-bean="serviceLocator"
+    factory-method="createClientServiceInstance"/>
+```
+## 注入(DI)
+1. 对象引用注入
+```
+<bean id="beanOne" class="x.y.ThingOne">
+        <constructor-arg ref="beanTwo"/>
+        <constructor-arg ref="beanThree"/>
+    </bean>
+```
+2. 根据属性类型注入
+```
+<bean id="exampleBean" class="examples.ExampleBean">
+    <constructor-arg type="int" value="7500000"/>
+    <constructor-arg type="java.lang.String" value="42"/>
+</bean>
+```
+3. 根据属性索引注入
+```
+<bean id="exampleBean" class="examples.ExampleBean">
+    <constructor-arg index="0" value="7500000"/>
+    <constructor-arg index="1" value="42"/>
+</bean>
+```
+4. 根据属性名称注入
+```
+<bean id="exampleBean" class="examples.ExampleBean">
+    <constructor-arg name="years" value="7500000"/>
+    <constructor-arg name="ultimateAnswer" value="42"/>
+</bean>
+```
+5.set方法依赖注入
+### 构造器和set方法注入的使用原则
+1. 有限构造器注入
+2. 构造器注入存在循环注入，set方法不存在，如下
+```
+<bean id="user" name="user3,user4" class="com.entity.user">
+        <constructor-arg index="0" value="zs"/>
+        <constructor-arg index="1" ref="order"/>
+    </bean>
+
+    <bean id="order" class="com.entity.Order">
+        <constructor-arg name="orderNo" value="10"/>
+        <constructor-arg name="user" ref = "user"/>
+    </bean>
+```
+
+
 
