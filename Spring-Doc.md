@@ -323,6 +323,85 @@ c命名空间
     <!-- no beans will be pre-instantiated... -->
 </beans>
 ```
+### 自动注入属性
+1. 不能自动注入基本数据类型
+2. 注入不精确
+3. 不推荐使用
+```
+<bean id="user" class="com.entity.user"/>
+
+<bean id="order" class="com.entity.Order" autowire="byType">
+```
+### single实现获取protoType Bean
+```
+package fiona.apple;
+
+// no more Spring imports!
+
+public abstract class CommandManager {
+
+    public Object process(Object commandState) {
+        // grab a new instance of the appropriate Command interface
+        Command command = createCommand();
+        // set the state on the (hopefully brand new) Command instance
+        command.setState(commandState);
+        return command.execute();
+    }
+
+    // okay... but where is the implementation of this method?
+    protected abstract Command createCommand();
+}
+
+<!-- a stateful bean deployed as a prototype (non-singleton) -->
+<bean id="myCommand" class="fiona.apple.AsyncCommand" scope="prototype">
+    <!-- inject dependencies here as required -->
+</bean>
+
+<!-- commandProcessor uses statefulCommandHelper -->
+<bean id="commandManager" class="fiona.apple.CommandManager">
+    <lookup-method name="createCommand" bean="myCommand"/>
+</bean>
+```
+### scope
+1. single
+2. prototype
+3. request
+4. session
+5.application
+6. websocket
+7. 自定义scope
+
+### 自定义bean的特性
+1. 生命周期回调
+1.1 实现InitializingBean接口，重写afterPropertiesSet()方法
+1.2 实现DisposableBean接口，重写destroy()方法
+1.3 使用JSR250,@PostConstruct/@PreDestroy
+1.4 使用init-method、destroy-method
+
+2. ApplicationContextAware/BeanNameAware 
+3. 自定义bean前置处理器，实现BeanPostProcessor 
+3.1 可以重写有两个方法
+```
+@Nullable
+	default Object postProcessAfterInitialization(Object bean, String beanName) throws BeansException {
+		return bean;
+	}
+
+@Nullable
+	default Object postProcessBeforeInitialization(Object bean, String beanName) throws BeansException {
+		return bean;
+	}
+
+```
+### 使用FactoryBean自定义实例化逻辑
+
+### 使用注解进行容器配置
+1. 注解注入优先级高于xml注入，也就是说xml会覆盖注解注入的值
+2. 隐式开启注解
+```
+<context:annotation-config/>//注意，只会扫描当前容器的注解
+```
+
 
 
 
