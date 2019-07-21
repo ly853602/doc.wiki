@@ -32,8 +32,13 @@ git log --author
 git reset -- 文件名/git reset -- 取消所有添加到暂存区（取消add操作）
 
 # 撤回操作
-git reset head 取消版本库中的提交(取消commit操作)
-git checkout -- file 取消文件修改
+git checkout -- filename 撤销未提交到暂存区的修改
+git reset head filename 撤销提交到暂存区，但是没有提交到工作区的修改
+git reset --hard head^ 撤销提交到工作区的修改
+
+# 当使用--hard 回撤之后，怎么找回之前的版本
+git reflog找到对应的版本号
+然后再使用git reset --hard 版本号再次回退即可找回
 
 # 远程仓库操作
 git remote -v查看远程仓库
