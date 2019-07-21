@@ -21,7 +21,8 @@ git commit --amend -m 与上次提交合并，类似于撤销上次提交
 git commit -am xxxxx  添加和提交一次操作
 git diff 查看暂存前后的修改 add前后
 git diff --cached 查看提交前后的修改 commit前后
-git rm 删除文件
+git rm 删除文件，使用这个命令删除后可以使用git reset head加上git checkout -- filename恢复删除
+rm filename 删除文件，使用这个命令后可以使用git checkout -- filename恢复删除
 git mv 重命名
 
 # 日志操作
