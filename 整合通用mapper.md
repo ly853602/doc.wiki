@@ -97,3 +97,6 @@
 3.执行maven命令
 `mvn mybatis-generator:generate`
 
+4.添加MapperScan(mapper接口的目录)
+`@MapperScan(basePackages = "com.springboot.mybatis.mapper")`
+
