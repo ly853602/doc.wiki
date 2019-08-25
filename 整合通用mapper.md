@@ -93,3 +93,7 @@
         </table>
     </context>
 </generatorConfiguration>`
+
+3.执行maven命令
+`mvn mybatis-generator:generate`
+
