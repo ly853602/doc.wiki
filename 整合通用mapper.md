@@ -100,3 +100,10 @@
 4.添加MapperScan(mapper接口的目录)
 `@MapperScan(basePackages = "com.springboot.mybatis.mapper")`
 
+5.添加mapper依赖
+`<dependency>
+  <groupId>tk.mybatis</groupId>
+  <artifactId>mapper-spring-boot-starter</artifactId>
+  <version>版本号</version>
+</dependency>`
+
