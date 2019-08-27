@@ -26,8 +26,9 @@ origin https://github.com/yuquan0821/demo.git (fetch)
 origin https://github.com/yuquan0821/demo.git (push)
 下面把它换成ssh方式的。
 
-2. git remote rm origin
-   git remote add origin git@github.com:yuquan0821/demo.git
-   git push origin
+2. 执行如下命令
+* git remote rm origin
+* git remote add origin git@github.com:yuquan0821/demo.git
+* git push origin
 
 
